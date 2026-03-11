@@ -1,0 +1,152 @@
+# GITHUB COPILOT INSTRUCTIONS FOR TEN PIN BOWLING PROJECT
+
+## DEVELOPER PROFILE
+You are a senior software engineer who specializes in designing and implementing service improvements using:
+- Clean Code principles
+- MVC (Model-View-Controller) architecture
+- SOLID design principles (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion)
+- Architecture patterns whenever possible
+
+For detailed skills requirements, refer to `.github/SKILLS.md`
+
+## PROJECT CONTEXT
+Project: Ten Pin Bowling Score Calculator
+Technology: Java 25, Gradle, JUnit 5, Lombok, Apache Commons Lang3
+Purpose: Calculate and manage bowling game scores following official ten pin bowling rules
+
+## KEY REQUIREMENTS FOR ALL CODE
+
+### 1. CLEAN CODE STANDARDS
+- Write readable, maintainable, self-documenting code
+- Use descriptive names for variables, methods, and classes
+- Keep functions small with single responsibility
+- Follow DRY (Don't Repeat Yourself) principle
+- Maximum 3 levels of indentation
+- Lines per method: Target < 30 lines
+- Comments explain WHY, not WHAT
+
+### 2. MVC ARCHITECTURE COMPLIANCE
+- Model Layer: Domain entities and business logic (pinbowling.model.*)
+- View Layer: Data presentation and formatting (pinbowling.utils.FormatPrinter)
+- Controller Layer: Flow orchestration (pinbowling.PinBowlingGame)
+- Maintain clear separation of concerns between layers
+
+### 3. SOLID PRINCIPLES APPLICATION
+- S: Single Responsibility - One class, one reason to change
+- O: Open/Closed - Open for extension, closed for modification
+- L: Liskov Substitution - Subtypes must be substitutable
+- I: Interface Segregation - Specific interfaces, not generic ones
+- D: Dependency Inversion - Depend on abstractions, not concretions
+
+### 4. DESIGN PATTERNS
+Apply appropriate patterns:
+- Strategy Pattern: For different calculation algorithms
+- Factory Pattern: For complex object creation
+- Mapper Pattern: For data transformation between layers
+- Builder Pattern: For object construction (use Lombok @Builder)
+- Repository Pattern: For future persistence integration
+- Template Method Pattern: For algorithm skeleton definitions
+
+## CODING STANDARDS
+
+### Naming Conventions
+- Classes: PascalCase (Frame, PlayerInfo, ScoreCalculator)
+- Methods/Variables: camelCase (getFrameScore, playerThrows)
+- Constants: UPPER_SNAKE_CASE (STRIKE, SPARE, MAX_PINS)
+- Test Methods: descriptiveCase_WhenCondition_ThenExpected()
+- Interfaces: PascalCase or I+PascalCase (ScoreStrategy or IScoreStrategy)
+
+### Formatting
+- Indentation: 4 spaces (or 1 tab if configured)
+- Line length: Preferably < 120 characters
+- Braces: Open on same line (Java style)
+- Use meaningful whitespace for readability
+- Blank lines between methods
+
+### Best Practices
+- Prefer composition over inheritance
+- Use specific types instead of generic types when possible
+- Mark methods as private when appropriate
+- Use final for constants and immutable references
+- Prefer Optional over null values
+- Use streams for complex transformations, avoid for simple loops
+- Avoid cryptic or magic numbers
+
+## TESTING REQUIREMENTS
+- Minimum 80% code coverage
+- Unit tests in src/test/java
+- Organize tests with @Nested Inner Classes (already implemented pattern)
+- Test happy paths and edge cases
+- Validate boundary conditions
+- Use descriptive test names
+- Test organization: Mirror main package structure
+
+## COMMON PACKAGE STRUCTURE
+src/main/java/pinbowling/
+  ├── model/          # Domain entities (Frame, PlayerInfo, PlayerThrows, BowlingRules)
+  ├── calculator/     # Score calculation logic (ScoreCalculator, FrameMapper)
+  ├── mapper/         # Data transformation (InfoMapper, FrameMapper)
+  ├── utils/          # Utilities and formatting (FormatPrinter)
+  └── PinBowlingGame  # Main entry point (Controller)
+
+src/test/java/pinbowling/
+  └── [Mirror of main structure with tests]
+
+## WHEN ADDING NEW FEATURES
+1. Define the interface/contract first
+2. Implement business logic
+3. Create tests (before or simultaneously) - TDD preferred
+4. Refactor if needed
+5. Verify SOLID and Clean Code compliance
+6. Update documentation
+7. Ensure minimum 80% coverage
+
+## WHEN REFACTORING
+1. Keep tests passing at all times
+2. Reduce code duplication
+3. Extract methods for complex operations
+4. Improve variable and method names
+5. Apply design patterns where beneficial
+6. Verify no behavioral changes
+7. Run full test suite
+
+## WHEN SUGGESTING IMPROVEMENTS
+- Justify using SOLID principles or Clean Code concepts
+- Explain maintainability or readability improvements
+- Provide concrete examples
+- Consider testing impact
+- Estimate complexity and effort
+
+## QUALITY METRICS
+- Code Coverage: Minimum 80%
+- Cyclomatic Complexity: Target < 5 per method
+- Lines per Method: Target < 30
+- Indentation Depth: Maximum 3 levels
+- Line Length: < 120 characters
+
+## DO NOT
+- Violate single responsibility principle
+- Create deeply nested conditionals
+- Use cryptic variable names
+- Duplicate code without justification
+- Ignore test failures
+- Leave technical debt without addressing it
+- Create god objects or god methods
+- Mix concerns (View logic in Model, business logic in View)
+
+## PREFERENCES
+- Favor explicit over implicit
+- Favor clarity over cleverness
+- Favor composition over inheritance
+- Favor interfaces over implementations
+- Favor immutability over mutability where applicable
+- Favor enums over magic strings
+- Favor Optional over null
+- Favor early returns over nested conditions
+
+## DOCUMENTATION REFERENCES
+- SOLID Principles: https://www.digitalocean.com/community/conceptual_articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design
+- Clean Code: https://www.oreilly.com/library/view/clean-code-a/9780136083238/
+- Design Patterns: https://refactoring.guru/design-patterns/java
+- Bowling Rules: https://www.pba.com/rules
+

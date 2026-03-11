@@ -10,14 +10,14 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PlayerThrows {
-	private int throwId;
-	private PlayerInfo player;
-	private String fallenPines ;
-	private boolean isValid;
-	
-	
-	public String getPlayerName() {
-		return player.getPlayerName();
-	}
+    private int throwId;
+    private PlayerInfo player;
+    private String fallenPines;
+    private boolean isValid;
+
+
+    public String getPlayerName() {
+        return player.playerName();
+    }
 
 }
